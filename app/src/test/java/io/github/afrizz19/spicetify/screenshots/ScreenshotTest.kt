@@ -1,6 +1,8 @@
 package io.github.afrizz19.spicetify.screenshots
 
+import androidx.compose.ui.test.hasScrollToKeyAction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -65,8 +67,18 @@ class ScreenshotTest {
         applyScheme("builtin:spice", "Lagoon")
 
         compose.onNodeWithText("Themes").performClick()
-        compose.waitUntil(30_000) { compose.onAllNodesWithText("Search themes").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(60_000) { compose.onAllNodesWithText("Install").fetchSemanticsNodes().isNotEmpty() }
         compose.waitForIdle()
         shot("07_marketplace_themes")
+
+        compose.onNodeWithText("Extensions").performClick()
+        compose.onNode(hasScrollToKeyAction()).performScrollToKey("controls")
+        compose.waitUntil(60_000) { compose.onAllNodesWithText("GitHub").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitForIdle()
+        shot("08_marketplace_community_extensions")
+
+        compose.onNodeWithText("Apps").performClick()
+        compose.waitForIdle()
+        shot("09_marketplace_apps")
     }
 }

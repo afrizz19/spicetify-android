@@ -18,11 +18,24 @@ So this project keeps Spicetify's *ideas* and rebuilds them as a **companion app
 |-------------------------------------|---------------------------------------------------------------------------------------|
 | `color.ini` themes                  | Same `color.ini` format, parsed and mapped to Material 3. Import any theme's file.    |
 | `user.css`                          | Not possible on Android. Colour schemes only.                                         |
-| Marketplace                         | Browses the official `spicetify/spicetify-themes` repo and installs its colour schemes. |
+| Marketplace                         | Same data source as the desktop Marketplace: every GitHub repo tagged `spicetify-themes`, `spicetify-extensions` or `spicetify-apps`, read through its `manifest.json`, filtered by the official blocklist. |
 | Extensions (JS)                     | Native Kotlin re-implementations (see below), toggled in the Marketplace.             |
 | Custom apps                         | **Stats**, **Lyrics** (synced, via LRCLIB) and **New Releases** tabs.                  |
 | Full App Display                    | Immersive Now Playing screen with a blurred album-art backdrop.                       |
 | `spicetify` CLI                     | Not needed: everything is in-app.                                                     |
+
+### Marketplace
+
+It works like the desktop [Spicetify Marketplace](https://github.com/spicetify/marketplace). It searches GitHub by topic, skips archived and [blocklisted](https://github.com/spicetify/marketplace/blob/main/resources/blacklist.json) repos, reads each repo's `manifest.json`, and sorts by stars or by most recently updated. Pages load as you scroll.
+
+| Tab        | On Android                                                                                                   |
+|------------|--------------------------------------------------------------------------------------------------------------|
+| Themes     | **Installable.** Each theme's `color.ini` schemes are downloaded and applied (its `user.css` is desktop-only). |
+| Extensions | The native extensions below, plus the community's JavaScript extensions listed with a link to their repo.        |
+| Apps       | Built-in Stats, Lyrics and New Releases, plus community custom apps listed with a link to their repo.         |
+| Installed  | Your themes and schemes; import a `color.ini` from a file, a URL or pasted text.                             |
+
+Community extensions, apps and CSS snippets are JavaScript and CSS written for Spotify's desktop web UI, so they can't run in the Android app.
 
 ### Extensions
 
@@ -65,6 +78,9 @@ Extra test options:
 ```bash
 # Check the color.ini parser against real marketplace themes downloaded into a folder
 THEMES_DIR=/path/to/color-ini-files ./gradlew testDebugUnitTest
+
+# Load the live marketplace from GitHub and install every theme that declares colour schemes
+LIVE_MARKETPLACE=1 ./gradlew testDebugUnitTest --tests '*MarketplaceTest*'
 
 # Render screenshots on the JVM (Robolectric + Roborazzi), saved to app/build/outputs/roborazzi
 ./gradlew recordRoborazziDebug -PscreenshotTests --tests '*ScreenshotTest*'

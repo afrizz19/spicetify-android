@@ -40,6 +40,7 @@ android {
         unitTests.all {
             it.systemProperty("screenshots", if (project.hasProperty("screenshotTests")) "true" else "false")
             it.environment("THEMES_DIR", System.getenv("THEMES_DIR") ?: "")
+            it.environment("LIVE_MARKETPLACE", System.getenv("LIVE_MARKETPLACE") ?: "")
             // Optional mirror for Robolectric's android-all jars, e.g. when Maven Central rate-limits you.
             (project.findProperty("robolectricRepo") as String?)?.let { url ->
                 it.systemProperty("robolectric.dependency.repo.url", url)
