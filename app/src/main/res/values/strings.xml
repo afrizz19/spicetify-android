@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Spicetify</string>
+    <string name="service_channel">Extensions</string>
+</resources>
